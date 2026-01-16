@@ -1,0 +1,243 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+  font-size: 14px;
+  color: #333;
+  background: #f5f5f5;
+}
+
+.container {
+  width: 320px;
+  min-height: 200px;
+  max-height: 500px;
+  display: flex;
+  flex-direction: column;
+}
+
+header {
+  background: #6965db;
+  color: white;
+  padding: 12px 16px;
+}
+
+header h1 {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.message {
+  padding: 20px;
+  text-align: center;
+  color: #666;
+}
+
+.message a {
+  color: #6965db;
+  text-decoration: none;
+}
+
+.message a:hover {
+  text-decoration: underline;
+}
+
+#main-content {
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  overflow-y: auto;
+}
+
+.save-section .input-group {
+  display: flex;
+  gap: 8px;
+}
+
+#scene-name {
+  flex: 1;
+  padding: 8px 12px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+#scene-name:focus {
+  border-color: #6965db;
+}
+
+.btn {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s, opacity 0.2s;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: #6965db;
+  color: white;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: #5b57c9;
+}
+
+.btn-secondary {
+  background: #e8e8e8;
+  color: #333;
+}
+
+.actions-section {
+  display: flex;
+  gap: 8px;
+}
+
+.actions-section .btn {
+  flex: 1;
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: #ddd;
+}
+
+.scenes-section h2 {
+  font-size: 13px;
+  font-weight: 600;
+  color: #666;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.scenes-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 250px;
+  overflow-y: auto;
+}
+
+.no-scenes {
+  color: #999;
+  font-style: italic;
+  text-align: center;
+  padding: 16px;
+}
+
+.scene-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  background: white;
+  border: 1px solid #e0e0e0;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: border-color 0.2s, background-color 0.2s;
+}
+
+.scene-item:hover {
+  border-color: #6965db;
+  background: #fafafa;
+}
+
+.scene-item.active {
+  border-color: #6965db;
+  background: #f0f0ff;
+}
+
+.scene-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.scene-name {
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.scene-date {
+  font-size: 11px;
+  color: #999;
+  margin-top: 2px;
+}
+
+.scene-item.active .scene-name::after {
+  content: " (active)";
+  font-weight: normal;
+  color: #6965db;
+  font-size: 12px;
+}
+
+.delete-btn {
+  padding: 4px 8px;
+  background: transparent;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  color: #999;
+  cursor: pointer;
+  font-size: 12px;
+  transition: all 0.2s;
+}
+
+.delete-btn:hover {
+  background: #fee;
+  border-color: #e55;
+  color: #c33;
+}
+
+.status-section {
+  border-top: 1px solid #e0e0e0;
+  padding-top: 12px;
+  margin-top: 4px;
+}
+
+.status-message {
+  font-size: 12px;
+  text-align: center;
+  min-height: 18px;
+  color: #666;
+}
+
+.status-message.success {
+  color: #2a9d2a;
+}
+
+.status-message.error {
+  color: #d32f2f;
+}
+
+.auto-save-status {
+  font-size: 11px;
+  color: #999;
+  text-align: center;
+  margin-top: 6px;
+}
+
+#auto-save-indicator {
+  font-weight: 500;
+}
+
+#auto-save-indicator.active {
+  color: #2a9d2a;
+}

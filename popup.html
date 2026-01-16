@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Excalidraw Scene Manager</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Scene Manager</h1>
+    </header>
+
+    <div id="not-on-excalidraw" class="message hidden">
+      <p>Please open <a href="https://excalidraw.com" target="_blank">excalidraw.com</a> to use this extension.</p>
+    </div>
+
+    <div id="main-content">
+      <section class="save-section">
+        <div class="input-group">
+          <input type="text" id="scene-name" placeholder="Scene name..." maxlength="50">
+          <button id="save-btn" class="btn btn-primary">Save</button>
+        </div>
+      </section>
+
+      <section class="actions-section">
+        <button id="new-scene-btn" class="btn btn-secondary">New Scene</button>
+        <button id="export-all-btn" class="btn btn-secondary">Export All</button>
+      </section>
+
+      <section class="scenes-section">
+        <h2>Saved Scenes</h2>
+        <div id="scenes-list" class="scenes-list">
+          <p class="no-scenes">No saved scenes yet</p>
+        </div>
+      </section>
+
+      <section class="status-section">
+        <div id="status-message" class="status-message"></div>
+        <div id="auto-save-status" class="auto-save-status">
+          Auto-save: <span id="auto-save-indicator">Off</span>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script src="lib/jszip.min.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
